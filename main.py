@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import pickle
 import pandas as pd
 import json
+import os
 import google.generativeai as genai
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -22,8 +23,11 @@ with open("models/LogisticRegression.pkl", "rb") as f:
     model = pickle.load(f)
 
 # Configure Google Gemini AI
-genai.configure(api_key='AIzaSyA06SF39icaaGv_uYlhnccnwkpZOxicq_s')
-ai_model = genai.GenerativeModel('gemini-2.0-flash')
+gemini_api_key = os.environ.get("GEMINI_API_KEY")
+ai_model = None
+if gemini_api_key:
+    genai.configure(api_key=gemini_api_key)
+    ai_model = genai.GenerativeModel("gemini-2.0-flash")
 
 @app.post("/predict")
 async def predict(request: Request):
@@ -92,12 +96,14 @@ async def predict(request: Request):
     }
 }
 
-    ai_response = ai_model.generate_content(json.dumps(prompt))
-    
-    try:
-        json_response = json.loads(ai_response.text[7:-3])
-    except json.JSONDecodeError:
-        json_response = {"error": "Invalid response from AI model"}
+    if ai_model is None:
+        json_response = {"error": "AI recommendations are not configured"}
+    else:
+        ai_response = ai_model.generate_content(json.dumps(prompt))
+        try:
+            json_response = json.loads(ai_response.text[7:-3])
+        except json.JSONDecodeError:
+            json_response = {"error": "Invalid response from AI model"}
 
     return {
         "prediction": prediction,  # 0 = No stroke, 1 = Stroke risk
