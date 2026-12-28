@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synthetic classifier lab</title>
+<style>body{font:1rem/1.6 system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#18323a;background:#f6fafb}h1,h2{line-height:1.2}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #ccd8de}button,select{font:inherit;padding:.5rem}section{margin:1.5rem 0}.notice{border:1px solid #b4c8d0;background:#fff;padding:1rem}output{display:block;margin-top:1rem}a{color:#005c8a}</style></head>
+<body><main><h1>Classifier lab</h1><p>Heart Stroke Prediction · Educational experiment</p><p class="notice"><strong>Artificial data only.</strong> This experiment uses fictional numeric features and a made-up target, not patient records. Labels and metrics do not measure medical risk or clinical performance.</p>
+<section><h2>Six baseline classifiers</h2><p id="split"></p><table><thead><tr><th>Model</th><th>Balanced accuracy</th><th>Confusion matrix [0, 1]</th></tr></thead><tbody id="results"></tbody></table></section>
+<section><h2>Try a synthetic example</h2><label>Preset <select id="example"><option>A</option><option>B</option><option>C</option></select></label> <button id="run">Show class label</button><output id="output" aria-live="polite"></output></section>
+<p id="status" role="status">Loading evidence…</p><p><a href="https://github.com/Rohitbokam/Heart-Stroke-Prediction">Source, tests and reproducibility instructions</a></p>
+</main><script type="module">
+const el = id => document.getElementById(id);
+try {
+ const response = await fetch('./experiment.json');
+ if (!response.ok) throw new Error('Evidence not loaded');
+ const data = await response.json();
+ el('split').textContent = 'Seed ' + data.seed + '; ' + data.training_rows + ' training rows and ' + data.test_rows + ' held-out rows.';
+ for (const result of data.results) {
+   const row = document.createElement('tr');
+   for (const value of [result.model, result.balanced_accuracy.toFixed(4), JSON.stringify(result.confusion_matrix)]) {
+      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+   } el('results').append(row);
+ }
+ el('run').onclick = () => {
+   const name = el('example').value, item = data.examples[name];
+   el('output').textContent = 'Example ' + name + ': [' + item.features.join(', ') + '] → artificial class ' + item.label + '. Not a medical result.';
+ };
+ el('status').textContent = 'Precomputed from the reproducible local Python experiment; no browser-side model or external service.';
+} catch (error) { el('status').textContent = 'Evidence is unavailable. Run experiment.py and serve the docs folder locally.'; el('run').disabled = true; }
+</script></body></html>

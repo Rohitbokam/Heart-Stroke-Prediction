@@ -1,24 +1,13 @@
-import { Routes, Route, Link } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Home from './pages/Home'
-import Prediction from './pages/Prediction'
-import Results from './pages/Results'
-import About from './pages/About'
-
 function App() {
   return (
-    <div className="app">
-      <Navbar />
-      <div className="container py-4">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/prediction" element={<Prediction />} />
-          <Route path="/results" element={<Results />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
-      </div>
-    </div>
+    <main className="container py-4">
+      <h1>Educational classifier lab</h1>
+      <p>The old patient-input interface is no longer supported. This project is not a medical device.</p>
+      <p>The maintained demonstration uses only artificial data and preset examples.</p>
+      <a href="https://github.com/Rohitbokam/Heart-Stroke-Prediction#reproduce-the-demonstration">
+        Open the reproducibility instructions
+      </a>
+    </main>
   )
 }
-
 export default App

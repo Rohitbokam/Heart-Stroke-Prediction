@@ -1,0 +1,118 @@
+{
+  "seed": 42,
+  "training_rows": 450,
+  "test_rows": 150,
+  "results": [
+    {
+      "model": "Logistic regression",
+      "balanced_accuracy": 0.8661,
+      "confusion_matrix": [
+        [
+          69,
+          7
+        ],
+        [
+          13,
+          61
+        ]
+      ]
+    },
+    {
+      "model": "Decision tree",
+      "balanced_accuracy": 0.8259,
+      "confusion_matrix": [
+        [
+          67,
+          9
+        ],
+        [
+          17,
+          57
+        ]
+      ]
+    },
+    {
+      "model": "Random forest",
+      "balanced_accuracy": 0.8457,
+      "confusion_matrix": [
+        [
+          70,
+          6
+        ],
+        [
+          17,
+          57
+        ]
+      ]
+    },
+    {
+      "model": "SVM",
+      "balanced_accuracy": 0.8796,
+      "confusion_matrix": [
+        [
+          69,
+          7
+        ],
+        [
+          11,
+          63
+        ]
+      ]
+    },
+    {
+      "model": "KNN",
+      "balanced_accuracy": 0.8193,
+      "confusion_matrix": [
+        [
+          66,
+          10
+        ],
+        [
+          17,
+          57
+        ]
+      ]
+    },
+    {
+      "model": "AdaBoost",
+      "balanced_accuracy": 0.8193,
+      "confusion_matrix": [
+        [
+          66,
+          10
+        ],
+        [
+          17,
+          57
+        ]
+      ]
+    }
+  ],
+  "examples": {
+    "A": {
+      "features": [
+        0.2,
+        -0.5,
+        1.0
+      ],
+      "label": 0
+    },
+    "B": {
+      "features": [
+        1.1,
+        0.6,
+        -0.3
+      ],
+      "label": 1
+    },
+    "C": {
+      "features": [
+        -1.4,
+        1.0,
+        0.4
+      ],
+      "label": 0
+    }
+  },
+  "notice": "Artificial labels; no medical interpretation or clinical validation."
+}
